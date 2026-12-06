@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invigilator Review &amp; Edit | ExamFlow</title>
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" crossorigin="anonymous">
+  <style>
+    :root {
+      --ef-sidebar-bg: #1e293b;
+      --ef-sidebar-hover: rgba(255, 255, 255, 0.08);
+      --ef-sidebar-active: #2563eb;
+      --ef-body-bg: #f8f9fa;
+      --ef-sidebar-width: 260px;
+    }
+
+    body {
+      background-color: var(--ef-body-bg);
+      color: #1e293b;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* Sidebar */
+    .ef-sidebar {
+      width: var(--ef-sidebar-width);
+      background-color: var(--ef-sidebar-bg);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+
+    @media (min-width: 992px) {
+      .ef-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 1030;
+      }
+      .ef-main {
+        margin-left: var(--ef-sidebar-width);
+      }
+    }
+
+    .ef-sidebar .nav-link {
+      color: #cbd5e1;
+      border-radius: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .ef-sidebar .nav-link:hover {
+      background-color: var(--ef-sidebar-hover);
+      color: #ffffff;
+    }
+
+    .ef-sidebar .nav-link.active {
+      background-color: var(--ef-sidebar-active);
+      color: #ffffff;
+    }
+
+    /* Top Navbar */
+    .ef-topbar {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    /* Crisp Cards */
+    .ef-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .ef-table thead th {
+      background-color: #f1f5f9;
+      color: #475569;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid #e2e8f0;
+      padding-top: 0.85rem;
+      padding-bottom: 0.85rem;
+    }
+
+    .ef-table tbody td {
+      vertical-align: middle;
+      padding-top: 0.9rem;
+      padding-bottom: 0.9rem;
+      border-color: #f1f5f9;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar (Desktop fixed, Mobile Offcanvas) -->
+  <aside class="offcanvas-lg offcanvas-start ef-sidebar d-flex flex-column p-3" tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarMenuLabel">
+    <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom border-secondary border-opacity-25">
+      <a href="dashboard.html" class="text-decoration-none text-white d-flex align-items-center gap-2">
+        <span class="bg-primary bg-gradient rounded-3 d-inline-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
+          <i class="bi bi-mortarboard-fill fs-5 text-white"></i>
+        </span>
+        <div>
+          <div class="fw-bold fs-5 lh-1" id="sidebarMenuLabel">ExamFlow</div>
+          <small class="text-secondary" style="font-size: 0.75rem; color: #94a3b8 !important;">Dept Convenor</small>
+        </div>
+      </a>
+      <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu" aria-label="Close"></button>
+    </div>
+
+    <div class="text-uppercase fw-semibold mb-2 px-2" style="font-size: 0.7rem; letter-spacing: 0.08em; color: #94a3b8;">
+      Navigation
+    </div>
+    <ul class="nav flex-column gap-1 mb-auto">
+      <li class="nav-item">
+        <a class="nav-link" href="dashboard.html">
+          <i class="bi bi-speedometer2"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link active" href="invigilators.html" aria-current="page">
+          <i class="bi bi-person-badge"></i>
+          <span>Invigilator Duties</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="reports.html">
+          <i class="bi bi-file-earmark-bar-graph"></i>
+          <span>Duty Reports</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="notifications.html">
+          <i class="bi bi-bell"></i>
+          <span>Notifications</span>
+          <span class="badge rounded-pill text-bg-warning ms-auto">2</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="pt-3 mt-3 border-top border-secondary border-opacity-25 px-2">
+      <div class="small" style="color: #94a3b8;">PG Dept. of Computer Science</div>
+      <div class="small fw-semibold text-white">Internal Exam Cell</div>
+    </div>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <div class="ef-main d-flex flex-column min-vh-100">
+    <!-- Top Navbar -->
+    <header class="ef-topbar sticky-top px-3 px-lg-4 py-2">
+      <div class="d-flex align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-label="Toggle navigation">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <div>
+            <h1 class="h5 mb-0 fw-bold text-dark">Invigilator Review &amp; Edit</h1>
+            <small class="text-muted d-none d-sm-inline">PG Department of Computer Science &middot; BCA Internal Examinations</small>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis border border-primary-subtle px-3 py-2 fw-semibold">
+            <i class="bi bi-person-circle me-1"></i>Dept Convenor (CS)
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Body -->
+    <main class="container-fluid px-3 px-lg-4 py-4 flex-grow-1">
+      <!-- Filter Bar -->
+      <section class="ef-card p-3 p-lg-4 mb-4" aria-label="Filter Invigilator Allocations">
+        <div class="row g-3 align-items-end">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <label for="filterDate" class="form-label small fw-semibold text-muted mb-1">Exam Date</label>
+            <select id="filterDate" class="form-select form-select-sm">
+              <option value="all" selected>All Exam Dates</option>
+              <option value="2026-12-07">07 Dec 2026 (Today)</option>
+              <option value="2026-12-08">08 Dec 2026</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <label for="filterPeriod" class="form-label small fw-semibold text-muted mb-1">Session / Period</label>
+            <select id="filterPeriod" class="form-select form-select-sm">
+              <option value="all" selected>All Sessions</option>
+              <option value="Period 1-2">Period 1-2 (09:30 AM &ndash; 11:30 AM)</option>
+              <option value="Period 3-4">Period 3-4 (01:30 PM &ndash; 03:30 PM)</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-2">
+            <label for="filterStatus" class="form-label small fw-semibold text-muted mb-1">Status</label>
+            <select id="filterStatus" class="form-select form-select-sm">
+              <option value="all" selected>All</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Needs Swap">Needs Swap</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <label for="filterSearch" class="form-label small fw-semibold text-muted mb-1">Search Room or Teacher</label>
+            <div class="input-group input-group-sm">
+              <span class="input-group-text bg-white text-muted"><i class="bi bi-search"></i></span>
+              <input type="text" id="filterSearch" class="form-control" placeholder="e.g. Room 102 or Rajesh">
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-1 d-grid">
+            <button type="button" id="resetFiltersBtn" class="btn btn-outline-secondary btn-sm">
+              Reset
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Room-Wise Invigilator Allocation Table -->
+      <section class="ef-card overflow-hidden" aria-labelledby="allocationTableHeading">
+        <div class="p-3 p-lg-4 border-bottom d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
+          <div>
+            <h2 class="h5 fw-bold mb-1" id="allocationTableHeading">Room-Wise Invigilator Allocation</h2>
+            <p class="text-muted small mb-0">Rooms 101&ndash;105 &middot; Max 30 students/room &middot; Click &ldquo;Swap Teacher&rdquo; to assign a free faculty member</p>
+          </div>
+          <span class="badge bg-light text-dark border px-3 py-2" id="visibleCountBadge">Showing 5 of 5 rooms</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover ef-table mb-0" id="allocationTable">
+            <thead>
+              <tr>
+                <th scope="col" class="ps-3 ps-lg-4">Room No</th>
+                <th scope="col">Subject &amp; Class</th>
+                <th scope="col">Period / Time</th>
+                <th scope="col">Assigned Invigilator</th>
+                <th scope="col">Duty Count</th>
+                <th scope="col">Status</th>
+                <th scope="col" class="text-end pe-3 pe-lg-4">Action</th>
+              </tr>
+            </thead>
+            <tbody id="allocationTableBody">
+              <tr data-row-id="1" data-date="2026-12-07" data-period="Period 1-2" data-status="Confirmed" data-room="Room 101" data-teacher="Dr. Ananya Nair">
+                <td class="ps-3 ps-lg-4 fw-semibold">
+                  Room 101
+                  <div class="small text-muted fw-normal">Max 30/Room (30 seated)</div>
+                </td>
+                <td>
+                  <div class="fw-semibold">Problem Solving using C</div>
+                  <div class="small text-muted">BCA Sem I &middot; 07 Dec 2026</div>
+                </td>
+                <td>
+                  <div class="fw-medium">Period 1-2</div>
+                  <div class="small text-muted">09:30 AM &ndash; 11:30 AM</div>
+                </td>
+                <td>
+                  <div class="fw-semibold teacher-name">Dr. Ananya Nair</div>
+                  <span class="badge bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle fw-normal teacher-role-tag">Primary - Timetable</span>
+                </td>
+                <td>
+                  <span class="fw-medium duty-count">2 duties</span>
+                </td>
+                <td class="status-cell">
+                  <span class="badge rounded-pill text-bg-success">Confirmed</span>
+                </td>
+                <td class="text-end pe-3 pe-lg-4">
+                  <button type="button" class="btn btn-outline-primary btn-sm swap-btn">
+                    <i class="bi bi-arrow-left-right me-1"></i>Swap Teacher
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-row-id="2" data-date="2026-12-07" data-period="Period 1-2" data-status="Needs Swap" data-room="Room 102" data-teacher="Prof. Rajesh Menon">
+                <td class="ps-3 ps-lg-4 fw-semibold">
+                  Room 102
+                  <div class="small text-muted fw-normal">Max 30/Room (28 seated)</div>
+                </td>
+                <td>
+                  <div class="fw-semibold">Data Structures &amp; Algorithms</div>
+                  <div class="small text-muted">BCA Sem III &middot; 07 Dec 2026</div>
+                </td>
+                <td>
+                  <div class="fw-medium">Period 1-2</div>
+                  <div class="small text-muted">09:30 AM &ndash; 11:30 AM</div>
+                </td>
+                <td>
+                  <div class="fw-semibold teacher-name">Prof. Rajesh Menon</div>
+                  <span class="badge bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle fw-normal teacher-role-tag">Primary - Timetable</span>
+                </td>
+                <td>
+                  <span class="fw-medium duty-count">4 duties</span>
+                </td>
+                <td class="status-cell">
+                  <span class="badge rounded-pill text-bg-warning">Needs Swap</span>
+                </td>
+                <td class="text-end pe-3 pe-lg-4">
+                  <button type="button" class="btn btn-primary btn-sm swap-btn">
+                    <i class="bi bi-arrow-left-right me-1"></i>Swap Teacher
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-row-id="3" data-date="2026-12-07" data-period="Period 1-2" data-status="Confirmed" data-room="Room 103" data-teacher="Ms. Priya Krishnan">
+                <td class="ps-3 ps-lg-4 fw-semibold">
+                  Room 103
+                  <div class="small text-muted fw-normal">Max 30/Room (30 seated)</div>
+                </td>
+                <td>
+                  <div class="fw-semibold">Database Management Systems</div>
+                  <div class="small text-muted">BCA Sem III &middot; 07 Dec 2026</div>
+                </td>
+                <td>
+                  <div class="fw-medium">Period 1-2</div>
+                  <div class="small text-muted">09:30 AM &ndash; 11:30 AM</div>
+                </td>
+                <td>
+                  <div class="fw-semibold teacher-name">Ms. Priya Krishnan</div>
+                  <span class="badge bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle fw-normal teacher-role-tag">Primary - Timetable</span>
+                </td>
+                <td>
+                  <span class="fw-medium duty-count">3 duties</span>
+                </td>
+                <td class="status-cell">
+                  <span class="badge rounded-pill text-bg-success">Confirmed</span>
+                </td>
+                <td class="text-end pe-3 pe-lg-4">
+                  <button type="button" class="btn btn-outline-primary btn-sm swap-btn">
+                    <i class="bi bi-arrow-left-right me-1"></i>Swap Teacher
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-row-id="4" data-date="2026-12-08" data-period="Period 3-4" data-status="Needs Swap" data-room="Room 104" data-teacher="Mr. Arjun Verma">
+                <td class="ps-3 ps-lg-4 fw-semibold">
+                  Room 104
+                  <div class="small text-muted fw-normal">Max 30/Room (26 seated)</div>
+                </td>
+                <td>
+                  <div class="fw-semibold">Operating Systems</div>
+                  <div class="small text-muted">BCA Sem V &middot; 08 Dec 2026</div>
+                </td>
+                <td>
+                  <div class="fw-medium">Period 3-4</div>
+                  <div class="small text-muted">01:30 PM &ndash; 03:30 PM</div>
+                </td>
+                <td>
+                  <div class="fw-semibold teacher-name">Mr. Arjun Verma</div>
+                  <span class="badge bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle fw-normal teacher-role-tag">Primary - Timetable</span>
+                </td>
+                <td>
+                  <span class="fw-medium duty-count">5 duties</span>
+                </td>
+                <td class="status-cell">
+                  <span class="badge rounded-pill text-bg-warning">Needs Swap</span>
+                </td>
+                <td class="text-end pe-3 pe-lg-4">
+                  <button type="button" class="btn btn-primary btn-sm swap-btn">
+                    <i class="bi bi-arrow-left-right me-1"></i>Swap Teacher
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-row-id="5" data-date="2026-12-08" data-period="Period 3-4" data-status="Confirmed" data-room="Room 105" data-teacher="Dr. Kavitha S.">
+                <td class="ps-3 ps-lg-4 fw-semibold">
+                  Room 105
+                  <div class="small text-muted fw-normal">Max 30/Room (29 seated)</div>
+                </td>
+                <td>
+                  <div class="fw-semibold">Computer Networks</div>
+                  <div class="small text-muted">BCA Sem V &middot; 08 Dec 2026</div>
+                </td>
+                <td>
+                  <div class="fw-medium">Period 3-4</div>
+                  <div class="small text-muted">01:30 PM &ndash; 03:30 PM</div>
+                </td>
+                <td>
+                  <div class="fw-semibold teacher-name">Dr. Kavitha S.</div>
+                  <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle fw-normal teacher-role-tag">Substitute</span>
+                </td>
+                <td>
+                  <span class="fw-medium duty-count">2 duties</span>
+                </td>
+                <td class="status-cell">
+                  <span class="badge rounded-pill text-bg-success">Confirmed</span>
+                </td>
+                <td class="text-end pe-3 pe-lg-4">
+                  <button type="button" class="btn btn-outline-primary btn-sm swap-btn">
+                    <i class="bi bi-arrow-left-right me-1"></i>Swap Teacher
+                  </button>
+                </td>
+              </tr>
+
+              <tr id="noResultsRow" class="d-none">
+                <td colspan="7" class="text-center py-5 text-muted">
+                  <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+                  No matching invigilator allocations found for the selected filters.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="px-3 px-lg-4 py-3 border-top bg-white text-muted small d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span>ExamFlow &middot; PG Department of Computer Science</span>
+      <span>Internal Examination Management</span>
+    </footer>
+  </div>
+
+  <!-- Swap / Edit Invigilator Modal -->
+  <div class="modal fade" id="swapTeacherModal" tabindex="-1" aria-labelledby="swapTeacherModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-light">
+          <h5 class="modal-title fw-bold" id="swapTeacherModalLabel">
+            <i class="bi bi-arrow-left-right text-primary me-2"></i>Swap / Edit Invigilator
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <form id="swapTeacherForm" novalidate>
+          <div class="modal-body">
+            <div class="row g-3 mb-3">
+              <div class="col-sm-5">
+                <label class="form-label small fw-semibold text-muted mb-1">Room No</label>
+                <input type="text" class="form-control form-control-sm bg-light fw-semibold" id="modalRoomNo" readonly>
+              </div>
+              <div class="col-sm-7">
+                <label class="form-label small fw-semibold text-muted mb-1">Current Invigilator</label>
+                <input type="text" class="form-control form-control-sm bg-light" id="modalCurrentTeacher" readonly>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="modalNewTeacher" class="form-label small fw-semibold">
+                Select Free Teacher <span class="text-muted fw-normal">(Sorted by Lowest Duty Count)</span>
+              </label>
+              <select id="modalNewTeacher" class="form-select" required>
+                <option value="" selected disabled>-- Choose a free faculty member --</option>
+                <option value="Ms. Ananya Nair" data-duties="1">Ms. Ananya Nair (1 duty)</option>
+                <option value="Mr. Rahul K" data-duties="2">Mr. Rahul K (2 duties)</option>
+                <option value="Ms. Fathima S" data-duties="3">Ms. Fathima S (3 duties)</option>
+                <option value="Dr. Vivek Menon" data-duties="3">Dr. Vivek Menon (3 duties)</option>
+                <option value="Mr. Siddharth P" data-duties="4">Mr. Siddharth P (4 duties)</option>
+              </select>
+              <div class="invalid-feedback">Please select a replacement invigilator.</div>
+            </div>
+
+            <div class="mb-2">
+              <label for="modalSwapReason" class="form-label small fw-semibold">Reason for Swap</label>
+              <input type="text" id="modalSwapReason" class="form-control" placeholder="e.g., Timetable clash, Medical leave, Valuation duty">
+            </div>
+          </div>
+
+          <div class="modal-footer bg-light">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm px-3">
+              <i class="bi bi-check2-circle me-1"></i>Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+    <div id="swapSuccessToast" class="toast align-items-center text-bg-success border-0 shadow" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body fw-medium">
+          <i class="bi bi-check-circle-fill me-2"></i>Invigilator updated successfully!
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const filterDate = document.getElementById("filterDate");
+      const filterPeriod = document.getElementById("filterPeriod");
+      const filterStatus = document.getElementById("filterStatus");
+      const filterSearch = document.getElementById("filterSearch");
+      const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+      const visibleCountBadge = document.getElementById("visibleCountBadge");
+      const noResultsRow = document.getElementById("noResultsRow");
+      const tableBody = document.getElementById("allocationTableBody");
+
+      const swapModalEl = document.getElementById("swapTeacherModal");
+      const swapModal = bootstrap.Modal.getOrCreateInstance(swapModalEl);
+      const swapForm = document.getElementById("swapTeacherForm");
+      const modalRoomNo = document.getElementById("modalRoomNo");
+      const modalCurrentTeacher = document.getElementById("modalCurrentTeacher");
+      const modalNewTeacher = document.getElementById("modalNewTeacher");
+      const modalSwapReason = document.getElementById("modalSwapReason");
+      const toastEl = document.getElementById("swapSuccessToast");
+      const successToast = bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 3500 });
+
+      let activeRow = null;
+
+      function getAllocationRows() {
+        return Array.from(tableBody.querySelectorAll("tr[data-row-id]"));
+      }
+
+      function applyFilters() {
+        const dateVal = filterDate.value;
+        const periodVal = filterPeriod.value;
+        const statusVal = filterStatus.value;
+        const searchVal = filterSearch.value.trim().toLowerCase();
+
+        const rows = getAllocationRows();
+        let visibleCount = 0;
+
+        rows.forEach(function (row) {
+          const rowDate = row.dataset.date || "";
+          const rowPeriod = row.dataset.period || "";
+          const rowStatus = row.dataset.status || "";
+          const rowRoom = (row.dataset.room || "").toLowerCase();
+          const rowTeacher = (row.dataset.teacher || "").toLowerCase();
+
+          const matchesDate = dateVal === "all" || rowDate === dateVal;
+          const matchesPeriod = periodVal === "all" || rowPeriod === periodVal;
+          const matchesStatus = statusVal === "all" || rowStatus === statusVal;
+          const matchesSearch =
+            searchVal === "" ||
+            rowRoom.includes(searchVal) ||
+            rowTeacher.includes(searchVal);
+
+          if (matchesDate && matchesPeriod && matchesStatus && matchesSearch) {
+            row.classList.remove("d-none");
+            visibleCount++;
+          } else {
+            row.classList.add("d-none");
+          }
+        });
+
+        visibleCountBadge.textContent = "Showing " + visibleCount + " of " + rows.length + " rooms";
+        if (visibleCount === 0) {
+          noResultsRow.classList.remove("d-none");
+        } else {
+          noResultsRow.classList.add("d-none");
+        }
+      }
+
+      filterDate.addEventListener("change", applyFilters);
+      filterPeriod.addEventListener("change", applyFilters);
+      filterStatus.addEventListener("change", applyFilters);
+      filterSearch.addEventListener("input", applyFilters);
+
+      resetFiltersBtn.addEventListener("click", function () {
+        filterDate.value = "all";
+        filterPeriod.value = "all";
+        filterStatus.value = "all";
+        filterSearch.value = "";
+        applyFilters();
+      });
+
+      tableBody.addEventListener("click", function (event) {
+        const swapBtn = event.target.closest(".swap-btn");
+        if (!swapBtn) return;
+
+        activeRow = swapBtn.closest("tr[data-row-id]");
+        if (!activeRow) return;
+
+        modalRoomNo.value = activeRow.dataset.room || "";
+        modalCurrentTeacher.value = activeRow.dataset.teacher || "";
+        modalNewTeacher.value = "";
+        modalNewTeacher.classList.remove("is-invalid");
+        modalSwapReason.value = "";
+
+        swapModal.show();
+      });
+
+      swapForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        if (!modalNewTeacher.value) {
+          modalNewTeacher.classList.add("is-invalid");
+          return;
+        }
+        modalNewTeacher.classList.remove("is-invalid");
+
+        if (!activeRow) return;
+
+        const selectedOption = modalNewTeacher.options[modalNewTeacher.selectedIndex];
+        const newTeacherName = selectedOption.value;
+        const baseDuties = parseInt(selectedOption.dataset.duties || "1", 10);
+        const updatedDuties = baseDuties + 1;
+
+        // Update row dataset
+        activeRow.dataset.teacher = newTeacherName;
+        activeRow.dataset.status = "Confirmed";
+
+        // Update teacher name & role tag
+        const teacherNameEl = activeRow.querySelector(".teacher-name");
+        const roleTagEl = activeRow.querySelector(".teacher-role-tag");
+        if (teacherNameEl) {
+          teacherNameEl.textContent = newTeacherName;
+        }
+        if (roleTagEl) {
+          roleTagEl.textContent = "Substitute";
+          roleTagEl.className = "badge bg-info-subtle text-info-emphasis border border-info-subtle fw-normal teacher-role-tag";
+        }
+
+        // Update duty count
+        const dutyCountEl = activeRow.querySelector(".duty-count");
+        if (dutyCountEl) {
+          dutyCountEl.textContent = updatedDuties + (updatedDuties === 1 ? " duty" : " duties");
+        }
+
+        // Update status badge
+        const statusCellEl = activeRow.querySelector(".status-cell");
+        if (statusCellEl) {
+          statusCellEl.innerHTML = '<span class="badge rounded-pill text-bg-success">Confirmed (Swapped)</span>';
+        }
+
+        // Normalize button style to outline-primary once confirmed
+        const swapBtnEl = activeRow.querySelector(".swap-btn");
+        if (swapBtnEl) {
+          swapBtnEl.classList.remove("btn-primary");
+          swapBtnEl.classList.add("btn-outline-primary");
+        }
+
+        // Update option duty count in dropdown for subsequent swaps
+        selectedOption.dataset.duties = String(updatedDuties);
+        selectedOption.textContent = newTeacherName + " (" + updatedDuties + (updatedDuties === 1 ? " duty)" : " duties)");
+
+        swapModal.hide();
+        applyFilters();
+        successToast.show();
+      });
+    });
+  </script>
+</body>
+</html>

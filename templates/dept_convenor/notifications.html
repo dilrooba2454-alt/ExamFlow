@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification History | ExamFlow</title>
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" crossorigin="anonymous">
+  <style>
+    :root {
+      --ef-sidebar-bg: #1e293b;
+      --ef-sidebar-hover: rgba(255, 255, 255, 0.08);
+      --ef-sidebar-active: #2563eb;
+      --ef-body-bg: #f8f9fa;
+      --ef-sidebar-width: 260px;
+    }
+
+    body {
+      background-color: var(--ef-body-bg);
+      color: #1e293b;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* Sidebar */
+    .ef-sidebar {
+      width: var(--ef-sidebar-width);
+      background-color: var(--ef-sidebar-bg);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+
+    @media (min-width: 992px) {
+      .ef-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 1030;
+      }
+      .ef-main {
+        margin-left: var(--ef-sidebar-width);
+      }
+    }
+
+    .ef-sidebar .nav-link {
+      color: #cbd5e1;
+      border-radius: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .ef-sidebar .nav-link:hover {
+      background-color: var(--ef-sidebar-hover);
+      color: #ffffff;
+    }
+
+    .ef-sidebar .nav-link.active {
+      background-color: var(--ef-sidebar-active);
+      color: #ffffff;
+    }
+
+    /* Top Navbar */
+    .ef-topbar {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    /* Crisp Cards */
+    .ef-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Notification Feed Items */
+    .ef-notif-item {
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      border-left: 4px solid transparent;
+    }
+
+    .ef-notif-item.is-unread {
+      background-color: #f8fbff;
+      border-left-color: #2563eb;
+    }
+
+    .ef-notif-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 0.65rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .ef-unread-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: #2563eb;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .ef-filter-pill {
+      border-radius: 999px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar (Desktop fixed, Mobile Offcanvas) -->
+  <aside class="offcanvas-lg offcanvas-start ef-sidebar d-flex flex-column p-3" tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarMenuLabel">
+    <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom border-secondary border-opacity-25">
+      <a href="dashboard.html" class="text-decoration-none text-white d-flex align-items-center gap-2">
+        <span class="bg-primary bg-gradient rounded-3 d-inline-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
+          <i class="bi bi-mortarboard-fill fs-5 text-white"></i>
+        </span>
+        <div>
+          <div class="fw-bold fs-5 lh-1" id="sidebarMenuLabel">ExamFlow</div>
+          <small class="text-secondary" style="font-size: 0.75rem; color: #94a3b8 !important;">Dept Convenor</small>
+        </div>
+      </a>
+      <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu" aria-label="Close"></button>
+    </div>
+
+    <div class="text-uppercase fw-semibold mb-2 px-2" style="font-size: 0.7rem; letter-spacing: 0.08em; color: #94a3b8;">
+      Navigation
+    </div>
+    <ul class="nav flex-column gap-1 mb-auto">
+      <li class="nav-item">
+        <a class="nav-link" href="dashboard.html">
+          <i class="bi bi-speedometer2"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="invigilators.html">
+          <i class="bi bi-person-badge"></i>
+          <span>Invigilator Duties</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="reports.html">
+          <i class="bi bi-file-earmark-bar-graph"></i>
+          <span>Duty Reports</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link active" href="notifications.html" aria-current="page">
+          <i class="bi bi-bell"></i>
+          <span>Notifications</span>
+          <span class="badge rounded-pill text-bg-warning ms-auto" id="sidebarUnreadBadge">3</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="pt-3 mt-3 border-top border-secondary border-opacity-25 px-2">
+      <div class="small" style="color: #94a3b8;">PG Dept. of Computer Science</div>
+      <div class="small fw-semibold text-white">Internal Exam Cell</div>
+    </div>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <div class="ef-main d-flex flex-column min-vh-100">
+    <!-- Top Navbar -->
+    <header class="ef-topbar sticky-top px-3 px-lg-4 py-2">
+      <div class="d-flex align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-label="Toggle navigation">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <div>
+            <h1 class="h5 mb-0 fw-bold text-dark">Notifications</h1>
+            <small class="text-muted d-none d-sm-inline">PG Department of Computer Science &middot; BCA Internal Examinations</small>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis border border-primary-subtle px-3 py-2 fw-semibold">
+            <i class="bi bi-person-circle me-1"></i>Dept Convenor (CS)
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Body -->
+    <main class="container-fluid px-3 px-lg-4 py-4 flex-grow-1">
+      <!-- Top Action Header -->
+      <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-4">
+        <div>
+          <h2 class="h4 fw-bold mb-1">Notification History</h2>
+          <p class="text-muted small mb-0">Automated duty alerts, substitution requests, and BCA exam schedule updates.</p>
+        </div>
+
+        <button type="button" id="markAllReadBtn" class="btn btn-outline-primary btn-sm px-3 align-self-start align-self-sm-auto">
+          <i class="bi bi-check2-all me-1"></i>Mark All as Read
+        </button>
+      </div>
+
+      <!-- Client-Side Filter Pills & Search -->
+      <section class="ef-card p-3 mb-4" aria-label="Filter Notifications">
+        <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+          <div class="d-flex flex-wrap gap-2" role="group" aria-label="Notification category filters">
+            <button type="button" class="btn btn-primary btn-sm ef-filter-pill filter-pill active" data-filter="all">
+              All
+            </button>
+            <button type="button" class="btn btn-outline-secondary btn-sm ef-filter-pill filter-pill" data-filter="unread">
+              Unread <span class="badge rounded-pill text-bg-warning ms-1" id="unreadFilterBadge">3</span>
+            </button>
+            <button type="button" class="btn btn-outline-secondary btn-sm ef-filter-pill filter-pill" data-filter="Duty Alerts">
+              Duty Alerts
+            </button>
+            <button type="button" class="btn btn-outline-secondary btn-sm ef-filter-pill filter-pill" data-filter="Substitutions">
+              Substitutions
+            </button>
+            <button type="button" class="btn btn-outline-secondary btn-sm ef-filter-pill filter-pill" data-filter="Exam Schedules">
+              Exam Schedules
+            </button>
+          </div>
+
+          <div class="input-group input-group-sm" style="max-width: 300px;">
+            <span class="input-group-text bg-white text-muted"><i class="bi bi-search"></i></span>
+            <input type="text" id="notificationSearch" class="form-control" placeholder="Search alerts, rooms, faculty...">
+          </div>
+        </div>
+      </section>
+
+      <!-- Notification Feed -->
+      <section class="ef-card overflow-hidden" aria-label="Notification Feed">
+        <div class="list-group list-group-flush" id="notificationFeed">
+          <!-- Item 1 (Unread) -->
+          <div class="list-group-item p-3 p-lg-4 ef-notif-item is-unread" data-category="Duty Alerts" data-read="false">
+            <div class="d-flex align-items-start gap-3">
+              <div class="ef-notif-icon bg-primary-subtle text-primary">
+                <i class="bi bi-envelope-check-fill"></i>
+              </div>
+              <div class="flex-grow-1 min-w-0">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="ef-unread-dot" aria-label="Unread"></span>
+                    <h3 class="h6 fw-bold mb-0">1-Day Advance Duty Alerts Sent</h3>
+                    <span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle">Duty Alerts</span>
+                  </div>
+                  <small class="text-muted">Today, 06:00 PM</small>
+                </div>
+                <p class="text-muted small mb-2">
+                  Automated 24-hour advance reminders were sent to 12 CS invigilators for tomorrow's BCA Sem I, III &amp; V internal exams across Rooms 101&ndash;105.
+                </p>
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                  <a href="invigilators.html" class="small text-decoration-none fw-medium">View Allocations <i class="bi bi-arrow-right-short"></i></a>
+                  <button type="button" class="btn btn-outline-secondary btn-sm toggle-read-btn">Mark Read</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2 (Unread) -->
+          <div class="list-group-item p-3 p-lg-4 ef-notif-item is-unread" data-category="Substitutions" data-read="false">
+            <div class="d-flex align-items-start gap-3">
+              <div class="ef-notif-icon bg-warning-subtle text-warning-emphasis">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+              </div>
+              <div class="flex-grow-1 min-w-0">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="ef-unread-dot" aria-label="Unread"></span>
+                    <h3 class="h6 fw-bold mb-0">Substitution Needed &mdash; Room 103</h3>
+                    <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">Substitutions</span>
+                  </div>
+                  <small class="text-muted">Today, 04:15 PM</small>
+                </div>
+                <p class="text-muted small mb-2">
+                  Primary invigilator Prof. Rajesh Menon is unavailable for Period 1-2 (Data Structures &amp; Algorithms, BCA Sem III). Lowest-duty free teacher suggested: Ms. Ananya Nair (1 duty).
+                </p>
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                  <a href="invigilators.html" class="small text-decoration-none fw-medium">Assign Substitute <i class="bi bi-arrow-right-short"></i></a>
+                  <button type="button" class="btn btn-outline-secondary btn-sm toggle-read-btn">Mark Read</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3 (Unread) -->
+          <div class="list-group-item p-3 p-lg-4 ef-notif-item is-unread" data-category="Exam Schedules" data-read="false">
+            <div class="d-flex align-items-start gap-3">
+              <div class="ef-notif-icon bg-info-subtle text-info-emphasis">
+                <i class="bi bi-geo-alt-fill"></i>
+              </div>
+              <div class="flex-grow-1 min-w-0">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="ef-unread-dot" aria-label="Unread"></span>
+                    <h3 class="h6 fw-bold mb-0">Student Seating Alerts Queued</h3>
+                    <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle">Exam Schedules</span>
+                  </div>
+                  <small class="text-muted">Today, 02:30 PM</small>
+                </div>
+                <p class="text-muted small mb-2">
+                  15-minute pre-exam room &amp; seat notifications are queued for 143 BCA students across Rooms 101&ndash;105 (max 30 students/room).
+                </p>
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                  <a href="dashboard.html" class="small text-decoration-none fw-medium">View Room Overview <i class="bi bi-arrow-right-short"></i></a>
+                  <button type="button" class="btn btn-outline-secondary btn-sm toggle-read-btn">Mark Read</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 4 (Read) -->
+          <div class="list-group-item p-3 p-lg-4 ef-notif-item" data-category="Exam Schedules" data-read="true">
+            <div class="d-flex align-items-start gap-3">
+              <div class="ef-notif-icon bg-secondary-subtle text-secondary-emphasis">
+                <i class="bi bi-calendar2-week-fill"></i>
+              </div>
+              <div class="flex-grow-1 min-w-0">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="ef-unread-dot d-none" aria-label="Unread"></span>
+                    <h3 class="h6 fw-bold mb-0">Internal Exam Timetable Published</h3>
+                    <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle">Exam Schedules</span>
+                  </div>
+                  <small class="text-muted">Yesterday, 11:20 AM</small>
+                </div>
+                <p class="text-muted small mb-2">
+                  Main Convenor published the December BCA Internal Examination timetable for PG Dept of Computer Science. All 6 department exam slots are active.
+                </p>
+                <div class="d-flex align-items-center justify-content-end gap-2">
+                  <button type="button" class="btn btn-outline-secondary btn-sm toggle-read-btn">Mark Unread</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 5 (Read) -->
+          <div class="list-group-item p-3 p-lg-4 ef-notif-item" data-category="Substitutions" data-read="true">
+            <div class="d-flex align-items-start gap-3">
+              <div class="ef-notif-icon bg-success-subtle text-success">
+                <i class="bi bi-arrow-left-right"></i>
+              </div>
+              <div class="flex-grow-1 min-w-0">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="ef-unread-dot d-none" aria-label="Unread"></span>
+                    <h3 class="h6 fw-bold mb-0">Duty Swap Confirmed</h3>
+                    <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">Substitutions</span>
+                  </div>
+                  <small class="text-muted">Yesterday, 09:45 AM</small>
+                </div>
+                <p class="text-muted small mb-2">
+                  Substitute invigilator Mr. Rahul K confirmed replacement duty for Room 104 (BCA Sem V &mdash; Operating Systems, Period 3-4).
+                </p>
+                <div class="d-flex align-items-center justify-content-end gap-2">
+                  <button type="button" class="btn btn-outline-secondary btn-sm toggle-read-btn">Mark Unread</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 6 (Read) -->
+          <div class="list-group-item p-3 p-lg-4 ef-notif-item" data-category="Duty Alerts" data-read="true">
+            <div class="d-flex align-items-start gap-3">
+              <div class="ef-notif-icon bg-success-subtle text-success">
+                <i class="bi bi-clipboard2-check-fill"></i>
+              </div>
+              <div class="flex-grow-1 min-w-0">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="ef-unread-dot d-none" aria-label="Unread"></span>
+                    <h3 class="h6 fw-bold mb-0">Morning Session Attendance Synced</h3>
+                    <span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle">Duty Alerts</span>
+                  </div>
+                  <small class="text-muted">05 Dec 2026, 11:50 AM</small>
+                </div>
+                <p class="text-muted small mb-2">
+                  Dr. Ananya Nair (Room 101) and Ms. Fathima S (Room 102) submitted student attendance logs. 3 absentees recorded in total.
+                </p>
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                  <a href="reports.html" class="small text-decoration-none fw-medium">View Duty Reports <i class="bi bi-arrow-right-short"></i></a>
+                  <button type="button" class="btn btn-outline-secondary btn-sm toggle-read-btn">Mark Unread</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="emptyNotificationsState" class="list-group-item p-5 text-center text-muted d-none">
+            <i class="bi bi-bell-slash fs-3 d-block mb-2"></i>
+            No notifications match your current filter or search.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="px-3 px-lg-4 py-3 border-top bg-white text-muted small d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span>ExamFlow &middot; PG Department of Computer Science</span>
+      <span>Internal Examination Management</span>
+    </footer>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const feed = document.getElementById("notificationFeed");
+      const filterPills = Array.from(document.querySelectorAll(".filter-pill"));
+      const searchInput = document.getElementById("notificationSearch");
+      const markAllReadBtn = document.getElementById("markAllReadBtn");
+      const unreadFilterBadge = document.getElementById("unreadFilterBadge");
+      const sidebarUnreadBadge = document.getElementById("sidebarUnreadBadge");
+      const emptyState = document.getElementById("emptyNotificationsState");
+
+      let activeFilter = "all";
+
+      function getNotificationItems() {
+        return Array.from(feed.querySelectorAll(".ef-notif-item"));
+      }
+
+      function updateUnreadCounts() {
+        const unreadCount = getNotificationItems().filter(function (item) {
+          return item.dataset.read === "false";
+        }).length;
+
+        unreadFilterBadge.textContent = String(unreadCount);
+        sidebarUnreadBadge.textContent = String(unreadCount);
+
+        if (unreadCount === 0) {
+          sidebarUnreadBadge.classList.add("d-none");
+        } else {
+          sidebarUnreadBadge.classList.remove("d-none");
+        }
+      }
+
+      function setItemReadState(item, isRead) {
+        item.dataset.read = isRead ? "true" : "false";
+        const dot = item.querySelector(".ef-unread-dot");
+        const toggleBtn = item.querySelector(".toggle-read-btn");
+
+        if (isRead) {
+          item.classList.remove("is-unread");
+          if (dot) dot.classList.add("d-none");
+          if (toggleBtn) toggleBtn.textContent = "Mark Unread";
+        } else {
+          item.classList.add("is-unread");
+          if (dot) dot.classList.remove("d-none");
+          if (toggleBtn) toggleBtn.textContent = "Mark Read";
+        }
+      }
+
+      function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        const items = getNotificationItems();
+        let visibleCount = 0;
+
+        items.forEach(function (item) {
+          const category = item.dataset.category || "";
+          const isRead = item.dataset.read === "true";
+          const text = item.textContent.toLowerCase();
+
+          let matchesFilter = true;
+          if (activeFilter === "unread") {
+            matchesFilter = !isRead;
+          } else if (activeFilter !== "all") {
+            matchesFilter = category === activeFilter;
+          }
+
+          const matchesSearch = query === "" || text.includes(query);
+
+          if (matchesFilter && matchesSearch) {
+            item.classList.remove("d-none");
+            visibleCount++;
+          } else {
+            item.classList.add("d-none");
+          }
+        });
+
+        if (visibleCount === 0) {
+          emptyState.classList.remove("d-none");
+        } else {
+          emptyState.classList.add("d-none");
+        }
+      }
+
+      filterPills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          activeFilter = pill.dataset.filter || "all";
+
+          filterPills.forEach(function (btn) {
+            btn.classList.remove("btn-primary", "active");
+            btn.classList.add("btn-outline-secondary");
+          });
+
+          pill.classList.remove("btn-outline-secondary");
+          pill.classList.add("btn-primary", "active");
+
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener("input", applyFilters);
+
+      feed.addEventListener("click", function (event) {
+        const toggleBtn = event.target.closest(".toggle-read-btn");
+        if (!toggleBtn) return;
+
+        const item = toggleBtn.closest(".ef-notif-item");
+        if (!item) return;
+
+        const currentlyRead = item.dataset.read === "true";
+        setItemReadState(item, !currentlyRead);
+        updateUnreadCounts();
+        applyFilters();
+      });
+
+      markAllReadBtn.addEventListener("click", function () {
+        getNotificationItems().forEach(function (item) {
+          setItemReadState(item, true);
+        });
+        updateUnreadCounts();
+        applyFilters();
+      });
+
+      updateUnreadCounts();
+    });
+  </script>
+</body>
+</html>
