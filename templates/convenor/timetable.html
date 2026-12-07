@@ -1,0 +1,111 @@
+{% extends "convenor/base.html" %}
+
+{% block title %}Exam Timetable | ExamFlow Convenor{% endblock %}
+{% block nav_timetable %}active{% endblock %}
+{% block page_heading %}Internal Exam Timetable Manager{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Left Card: Schedule New Exam Form -->
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3">
+                <h6 class="fw-bold mb-0"><i class="bi bi-plus-circle text-primary me-2"></i>Schedule New Exam</h6>
+            </div>
+            <div class="card-body">
+                <form onsubmit="event.preventDefault(); alert('UI Preview: Exam added to timetable!');">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Exam Series</label>
+                        <input type="text" class="form-control" value="First Internal Exam - Dec 2026" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Exam Date</label>
+                        <input type="date" class="form-control" value="2026-12-17" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Period Slot</label>
+                        <select class="form-select" required>
+                            <option value="P1-P2">Period 1 & 2 (09:30 AM – 11:30 AM)</option>
+                            <option value="P3-P4">Period 3 & 4 (01:30 PM – 03:30 PM)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Department / Class</label>
+                        <select class="form-select" required>
+                            <option>BSc Computer Science (Sem 6)</option>
+                            <option>BCom Finance (Sem 6)</option>
+                            <option>BA English (Sem 6)</option>
+                            <option>BCA (Sem 6)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Subject Name & Code</label>
+                        <input type="text" class="form-control" placeholder="e.g., CS601 - Operating Systems" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-calendar-plus me-1"></i> Add to Timetable
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Card: Scheduled Exams List -->
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold mb-0">Scheduled Internal Exams</h6>
+                <span class="badge bg-primary-subtle text-primary">Total: 4 Exams</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date</th>
+                            <th>Period</th>
+                            <th>Department</th>
+                            <th>Subject</th>
+                            <th>Strength</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>15 Dec 2026</td>
+                            <td><span class="badge bg-dark">Period 1 & 2</span></td>
+                            <td>BCA Sem 6</td>
+                            <td>Software Engineering</td>
+                            <td>45</td>
+                            <td><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td>15 Dec 2026</td>
+                            <td><span class="badge bg-dark">Period 1 & 2</span></td>
+                            <td>BCom Finance</td>
+                            <td>Corporate Accounting</td>
+                            <td>60</td>
+                            <td><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td>16 Dec 2026</td>
+                            <td><span class="badge bg-dark">Period 3 & 4</span></td>
+                            <td>BSc CS</td>
+                            <td>Computer Networks</td>
+                            <td>42</td>
+                            <td><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td>16 Dec 2026</td>
+                            <td><span class="badge bg-dark">Period 3 & 4</span></td>
+                            <td>BA English</td>
+                            <td>Indian Writing in English</td>
+                            <td>38</td>
+                            <td><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

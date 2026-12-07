@@ -1,0 +1,188 @@
+{% extends "convenor/base.html" %}
+
+{% block title %}Room & Seating | ExamFlow Convenor{% endblock %}
+{% block nav_seating %}active{% endblock %}
+{% block page_heading %}Room Allocation & Seating Arrangement{% endblock %}
+
+{% block content %}
+<!-- Generator Control Card -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold">Select Exam Slot</label>
+                <select class="form-select">
+                    <option>15 Dec 2026 — Period 1 & 2 (105 Students)</option>
+                    <option>16 Dec 2026 — Period 3 & 4 (80 Students)</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold">Seating Mode</label>
+                <select class="form-select">
+                    <option value="interleaved">Interleaved Cross-Dept Mix</option>
+                    <option value="same_class">Same-Class Sequential / Half-Split</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold">Room Capacity Rule</label>
+                <input type="text" class="form-control bg-light" value="Strict 30 Students (15 Benches x 2)" readonly>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button class="btn btn-success w-100"
+                    onclick="alert('UI Preview: Auto-allocated 4 rooms (max 30/room)!')">
+                    <i class="bi bi-magic me-1"></i> Generate
+                </button>
+                <button class="btn btn-outline-dark" onclick="window.print()" title="Print Seating Chart">
+                    <i class="bi bi-printer"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Room Allocation Summary & 15-Bench Visual Grid -->
+<div class="row g-4">
+    <!-- Left: Allocated Rooms List -->
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3">
+                <h6 class="fw-bold mb-0">Allocated Rooms (Max 30 / Room)</h6>
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="#"
+                    class="list-group-item list-group-item-action active d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>Room 101 (Main Block)</strong><br>
+                        <small>15 BCA + 15 BCom (Interleaved)</small>
+                    </div>
+                    <span class="badge bg-light text-dark">30 / 30</span>
+                </a>
+                <a href="#"
+                    class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>Room 102 (Main Block)</strong><br>
+                        <small>15 BCA + 15 BCom (Interleaved)</small>
+                    </div>
+                    <span class="badge bg-primary">30 / 30</span>
+                </a>
+                <a href="#"
+                    class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>Room 103 (Science Block)</strong><br>
+                        <small>15 BCA + 15 BCom (Interleaved)</small>
+                    </div>
+                    <span class="badge bg-primary">30 / 30</span>
+                </a>
+                <a href="#"
+                    class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>Room 104 (Science Block)</strong><br>
+                        <small>15 BCom (Remaining)</small>
+                    </div>
+                    <span class="badge bg-secondary">15 / 30</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: 15-Bench Visual Seating Chart (Room 101) -->
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="fw-bold mb-0">Room 101 — 15-Bench Seating Layout (30 Seats)</h6>
+                    <small class="text-muted">Invigilator: Ms. Sruthi M | Mode: Interleaved Cross-Dept</small>
+                </div>
+                <span class="badge bg-success">Full Capacity: 30/30</span>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-secondary text-center py-2 mb-3 fw-bold small">
+                    BLACKBOARD / INVIGILATOR DESK
+                </div>
+                <!-- 3 Columns x 5 Rows = 15 Benches (2 seats per bench) -->
+                <div class="row g-2 text-center small">
+                    <div class="col-4">
+                        <div class="border rounded p-2 bg-light"><strong>Bench 1</strong><br><span
+                                class="text-primary">NWAYBCA001</span> | <span class="text-success">NWAYBCM001</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border rounded p-2 bg-light"><strong>Bench 6</strong><br><span
+                                class="text-primary">NWAYBCA006</span> | <span class="text-success">NWAYBCM006</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border rounded p-2 bg-light"><strong>Bench 11</strong><br><span
+                                class="text-primary">NWAYBCA011</span> | <span class="text-success">NWAYBCM011</span>
+                        </div>
+                    </div>
+
+                    <div class="col-4">
+                        <div class="border rounded p-2 bg-light"><strong>Bench 2</strong><br><span
+                                class="text-primary">NWAYBCA002</span> | <span class="text-success">NWAYBCM002</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border rounded p-2 bg-light"><strong>Bench 7</strong><br><span
+                                class="text-primary">NWAYBCA007</span> | <span class="text-success">NWAYBCM007</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border rounded p-2 bg-light"><strong>Bench 12</strong><br><span
+                                class="text-primary">NWAYBCA012</span> | <span class="text-success">NWAYBCM012</span>
+                        </div>
+                    </div>
+
+                    <div class="col-4">
+                        <div class="border rounded p-2 bg-light"><strong>Bench 3</strong><br><span
+                                class="text-primary">NWAYBCA003</span> | <span class="text-success">NWAYBCM003</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border rounded p-2 bg-light"><strong>Bench 8</strong><br><span
+                                class="text-primary">NWAYBCA008</span> | <span class="text-success">NWAYBCM008</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border rounded p-2 bg-light"><strong>Bench 13</strong><br><span
+                                class="text-primary">NWAYBCA013</span> | <span class="text-success">NWAYBCM013</span>
+                        </div>
+                    </div>
+
+                    <div class="col-4">
+                        <div class="border rounded p-2 bg-light"><strong>Bench 4</strong><br><span
+                                class="text-primary">NWAYBCA004</span> | <span class="text-success">NWAYBCM004</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border rounded p-2 bg-light"><strong>Bench 9</strong><br><span
+                                class="text-primary">NWAYBCA009</span> | <span class="text-success">NWAYBCM009</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border rounded p-2 bg-light"><strong>Bench 14</strong><br><span
+                                class="text-primary">NWAYBCA014</span> | <span class="text-success">NWAYBCM014</span>
+                        </div>
+                    </div>
+
+                    <div class="col-4">
+                        <div class="border rounded p-2 bg-light"><strong>Bench 5</strong><br><span
+                                class="text-primary">NWAYBCA005</span> | <span class="text-success">NWAYBCM005</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border rounded p-2 bg-light"><strong>Bench 10</strong><br><span
+                                class="text-primary">NWAYBCA010</span> | <span class="text-success">NWAYBCM010</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border rounded p-2 bg-light"><strong>Bench 15</strong><br><span
+                                class="text-primary">NWAYBCA015</span> | <span class="text-success">NWAYBCM015</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
