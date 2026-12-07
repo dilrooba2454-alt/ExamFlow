@@ -1,0 +1,95 @@
+{% extends "convenor/base.html" %}
+
+{% block title %}Duty & Reports | ExamFlow Convenor{% endblock %}
+{% block nav_reports %}active{% endblock %}
+{% block page_heading %}Master Duty Reports & Analytics{% endblock %}
+
+{% block content %}
+<!-- Top Analytics Summary -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <small class="text-muted">Overall Attendance Rate</small>
+                <h4 class="fw-bold text-success mb-1">96.4%</h4>
+                <div class="progress" style="height: 6px;">
+                    <div class="progress-bar bg-success" style="width: 96.4%;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <small class="text-muted">Total Absentees Recorded</small>
+                <h4 class="fw-bold text-danger mb-1">15 Students</h4>
+                <small class="text-muted">Across 4 departments today</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <small class="text-muted">Auto-Substitutions Done</small>
+                <h4 class="fw-bold text-primary mb-1">2 Duties</h4>
+                <small class="text-muted">Assigned by lowest duty count</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Master Invigilator Duty Report Table -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <h6 class="fw-bold mb-0">Master Invigilator Duty Report</h6>
+        <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-success" onclick="alert('UI Preview: Downloading Duty_Report.csv')">
+                <i class="bi bi-file-earmark-spreadsheet me-1"></i> Export CSV
+            </button>
+            <button class="btn btn-sm btn-dark" onclick="window.print()">
+                <i class="bi bi-printer me-1"></i> Print Report
+            </button>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Date & Period</th>
+                    <th>Room</th>
+                    <th>Assigned Invigilator</th>
+                    <th>Allocation Rule</th>
+                    <th>Duty Count</th>
+                    <th>Absentees Marked</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>15 Dec 2026 (P1–P2)</td>
+                    <td><strong>Room 101</strong></td>
+                    <td>Ms. Amina S (Computer Science)</td>
+                    <td><span class="badge bg-info-subtle text-info">Same-Room Teacher</span></td>
+                    <td>2</td>
+                    <td>1 (NWAYBCA014)</td>
+                </tr>
+                <tr>
+                    <td>15 Dec 2026 (P1–P2)</td>
+                    <td><strong>Room 102</strong></td>
+                    <td>Ms. Sruthi M (Computer Science)</td>
+                    <td><span class="badge bg-warning-subtle text-warning">Substitute (Lowest Duty)</span></td>
+                    <td>1</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td>15 Dec 2026 (P1–P2)</td>
+                    <td><strong>Room 103</strong></td>
+                    <td>Mr. Rahoof K (Commerce)</td>
+                    <td><span class="badge bg-info-subtle text-info">Same-Room Teacher</span></td>
+                    <td>3</td>
+                    <td>2 (NWAYBCM009, 021)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
