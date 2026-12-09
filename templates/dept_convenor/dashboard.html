@@ -11,7 +11,7 @@
   <style>
     :root {
       --ef-sidebar-bg: #1e293b;
-      --ef-sidebar-hover: rgba(255, 255, 255, 0.08);
+      --ef-sidebar-hover: rgba(255, 255, 255, 0.1);
       --ef-sidebar-active: #2563eb;
       --ef-body-bg: #f8f9fa;
       --ef-sidebar-width: 260px;
@@ -23,11 +23,13 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
-    /* Sidebar */
+    /* Sidebar (explicit contrast fix for desktop & offcanvas) */
     .ef-sidebar {
       width: var(--ef-sidebar-width);
-      background-color: var(--ef-sidebar-bg);
-      color: #f8fafc;
+      --bs-offcanvas-bg: #1e293b;
+      --bs-offcanvas-color: #f8fafc;
+      background-color: #1e293b !important;
+      color: #f8fafc !important;
       min-height: 100vh;
     }
 
@@ -44,8 +46,23 @@
       }
     }
 
+    .ef-brand-title {
+      color: #ffffff !important;
+    }
+
+    .ef-brand-subtitle {
+      color: #cbd5e1 !important;
+      font-size: 0.75rem;
+    }
+
+    .ef-sidebar-section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: #94a3b8 !important;
+    }
+
     .ef-sidebar .nav-link {
-      color: #cbd5e1;
+      color: #e2e8f0 !important;
       border-radius: 0.5rem;
       padding: 0.65rem 0.9rem;
       font-weight: 500;
@@ -57,12 +74,12 @@
 
     .ef-sidebar .nav-link:hover {
       background-color: var(--ef-sidebar-hover);
-      color: #ffffff;
+      color: #ffffff !important;
     }
 
     .ef-sidebar .nav-link.active {
       background-color: var(--ef-sidebar-active);
-      color: #ffffff;
+      color: #ffffff !important;
     }
 
     /* Top Navbar */
@@ -113,20 +130,20 @@
 <body>
   <!-- Sidebar (Desktop fixed, Mobile Offcanvas) -->
   <aside class="offcanvas-lg offcanvas-start ef-sidebar d-flex flex-column p-3" tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarMenuLabel">
-    <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom border-secondary border-opacity-25">
-      <a href="dashboard.html" class="text-decoration-none text-white d-flex align-items-center gap-2">
+    <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom border-secondary border-opacity-50">
+      <a href="dashboard.html" class="text-decoration-none d-flex align-items-center gap-2">
         <span class="bg-primary bg-gradient rounded-3 d-inline-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
           <i class="bi bi-mortarboard-fill fs-5 text-white"></i>
         </span>
         <div>
-          <div class="fw-bold fs-5 lh-1" id="sidebarMenuLabel">ExamFlow</div>
-          <small class="text-secondary" style="font-size: 0.75rem; color: #94a3b8 !important;">Dept Convenor</small>
+          <div class="fw-bold fs-5 lh-1 ef-brand-title" id="sidebarMenuLabel">ExamFlow</div>
+          <small class="ef-brand-subtitle">Dept Convenor</small>
         </div>
       </a>
       <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu" aria-label="Close"></button>
     </div>
 
-    <div class="text-uppercase fw-semibold mb-2 px-2" style="font-size: 0.7rem; letter-spacing: 0.08em; color: #94a3b8;">
+    <div class="text-uppercase fw-semibold mb-2 px-2 ef-sidebar-section-label">
       Navigation
     </div>
     <ul class="nav flex-column gap-1 mb-auto">
@@ -152,13 +169,13 @@
         <a class="nav-link" href="notifications.html">
           <i class="bi bi-bell"></i>
           <span>Notifications</span>
-          <span class="badge rounded-pill text-bg-warning ms-auto">2</span>
+          <span class="badge rounded-pill text-bg-warning ms-auto" id="sidebarUnreadBadge">3</span>
         </a>
       </li>
     </ul>
 
-    <div class="pt-3 mt-3 border-top border-secondary border-opacity-25 px-2">
-      <div class="small" style="color: #94a3b8;">PG Dept. of Computer Science</div>
+    <div class="pt-3 mt-3 border-top border-secondary border-opacity-50 px-2">
+      <div class="small" style="color: #cbd5e1;" id="sidebarDeptName">PG Dept. of Computer Science</div>
       <div class="small fw-semibold text-white">Internal Exam Cell</div>
     </div>
   </aside>
@@ -167,19 +184,25 @@
   <div class="ef-main d-flex flex-column min-vh-100">
     <!-- Top Navbar -->
     <header class="ef-topbar sticky-top px-3 px-lg-4 py-2">
-      <div class="d-flex align-items-center justify-content-between gap-3">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
         <div class="d-flex align-items-center gap-2">
           <button class="btn btn-outline-secondary btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-label="Toggle navigation">
             <i class="bi bi-list fs-5"></i>
           </button>
           <div>
             <h1 class="h5 mb-0 fw-bold text-dark">Department Convenor Dashboard</h1>
-            <small class="text-muted d-none d-sm-inline">PG Department of Computer Science &middot; BCA Internal Examinations</small>
+            <small class="text-muted d-none d-sm-inline" id="topbarSubtitle">PG Dept. of Computer Science &middot; BCA Internal Examinations</small>
           </div>
         </div>
 
-        <div class="d-flex align-items-center gap-2">
-          <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis border border-primary-subtle px-3 py-2 fw-semibold">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <div class="input-group input-group-sm" style="width: auto;">
+            <label class="input-group-text bg-light text-muted" for="deptSwitcher" title="Switch Department">
+              <i class="bi bi-building-gear"></i>
+            </label>
+            <select id="deptSwitcher" class="form-select form-select-sm fw-medium" style="max-width: 240px;" aria-label="Select Department"></select>
+          </div>
+          <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis border border-primary-subtle px-3 py-2 fw-semibold" id="userDeptBadge">
             <i class="bi bi-person-circle me-1"></i>Dept Convenor (CS)
           </span>
         </div>
@@ -190,28 +213,13 @@
     <main class="container-fluid px-3 px-lg-4 py-4 flex-grow-1">
       <!-- KPI Summary Cards -->
       <section aria-label="Department Exam Summary" class="row g-3 g-lg-4 mb-4">
-        <div class="col-12 col-sm-6 col-xl-3">
-          <div class="ef-card p-3 p-lg-4 h-100">
-            <div class="d-flex align-items-center justify-content-between">
-              <div>
-                <div class="text-muted small fw-medium mb-1">Total Dept Exams</div>
-                <div class="h3 fw-bold mb-0">6</div>
-                <div class="small text-muted mt-1">BCA Sem I, III &amp; V</div>
-              </div>
-              <div class="ef-kpi-icon bg-primary-subtle text-primary">
-                <i class="bi bi-journal-check"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-xl-3">
+        <div class="col-12 col-md-4">
           <div class="ef-card p-3 p-lg-4 h-100">
             <div class="d-flex align-items-center justify-content-between">
               <div>
                 <div class="text-muted small fw-medium mb-1">Assigned Invigilators</div>
-                <div class="h3 fw-bold mb-0">12</div>
-                <div class="small text-muted mt-1">CS Dept. Faculty</div>
+                <div class="h3 fw-bold mb-0" id="kpiAssignedInvigilators">12</div>
+                <div class="small text-muted mt-1" id="kpiInvigilatorsNote">CS Dept. Faculty</div>
               </div>
               <div class="ef-kpi-icon bg-success-subtle text-success">
                 <i class="bi bi-people-fill"></i>
@@ -220,13 +228,13 @@
           </div>
         </div>
 
-        <div class="col-12 col-sm-6 col-xl-3">
+        <div class="col-12 col-md-4">
           <div class="ef-card p-3 p-lg-4 h-100">
             <div class="d-flex align-items-center justify-content-between">
               <div>
                 <div class="text-muted small fw-medium mb-1">Rooms Allocated</div>
-                <div class="h4 fw-bold mb-0">5 Rooms</div>
-                <div class="small text-muted mt-1">Rooms 101&ndash;105 &middot; Max 30/Room</div>
+                <div class="h4 fw-bold mb-0" id="kpiRoomsAllocated">5 Rooms</div>
+                <div class="small text-muted mt-1" id="kpiRoomsNote">Rooms 101&ndash;105 &middot; Max 30/Room</div>
               </div>
               <div class="ef-kpi-icon bg-info-subtle text-info-emphasis">
                 <i class="bi bi-building"></i>
@@ -235,13 +243,13 @@
           </div>
         </div>
 
-        <div class="col-12 col-sm-6 col-xl-3">
+        <div class="col-12 col-md-4">
           <div class="ef-card p-3 p-lg-4 h-100">
             <div class="d-flex align-items-center justify-content-between">
               <div>
                 <div class="text-muted small fw-medium mb-1">Pending Substitutions</div>
-                <div class="h3 fw-bold mb-0 text-warning-emphasis">2</div>
-                <div class="small text-muted mt-1">Needs Swap Action</div>
+                <div class="h3 fw-bold mb-0 text-warning-emphasis" id="kpiPendingSubstitutions">2</div>
+                <div class="small text-muted mt-1" id="kpiSubstitutionsNote">Needs Swap Action</div>
               </div>
               <div class="ef-kpi-icon bg-warning-subtle text-warning-emphasis">
                 <i class="bi bi-arrow-left-right"></i>
@@ -256,7 +264,7 @@
         <div class="p-3 p-lg-4 border-bottom d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
           <div>
             <h2 class="h5 fw-bold mb-1" id="overviewTableHeading">Today's Exam &amp; Invigilation Overview</h2>
-            <p class="text-muted small mb-0">PG Dept of Computer Science &middot; Rooms 101&ndash;105 (Max 30 students/room)</p>
+            <p class="text-muted small mb-0" id="overviewTableSubtitle">PG Dept. of Computer Science &middot; Rooms 101&ndash;105 (Max 30 students/room)</p>
           </div>
           <a href="invigilators.html" class="btn btn-primary btn-sm">
             <i class="bi bi-sliders me-1"></i>Manage Invigilators
@@ -275,139 +283,101 @@
                 <th scope="col" class="text-end pe-3 pe-lg-4">Action</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td class="ps-3 ps-lg-4 fw-semibold">
-                  Room 101
-                  <div class="small text-muted fw-normal">30 / 30 students</div>
-                </td>
-                <td>
-                  <div class="fw-semibold">Problem Solving using C</div>
-                  <div class="small text-muted">BCA Sem I &middot; CS1CRT01</div>
-                </td>
-                <td>
-                  <div class="fw-medium">FN Session</div>
-                  <div class="small text-muted">09:30 AM &ndash; 11:30 AM</div>
-                </td>
-                <td>Dr. Ananya Nair</td>
-                <td>
-                  <span class="badge rounded-pill text-bg-success">Confirmed</span>
-                </td>
-                <td class="text-end pe-3 pe-lg-4">
-                  <a href="invigilators.html" class="btn btn-outline-primary btn-sm">
-                    <i class="bi bi-pencil-square me-1"></i>Edit
-                  </a>
-                </td>
-              </tr>
-
-              <tr>
-                <td class="ps-3 ps-lg-4 fw-semibold">
-                  Room 102
-                  <div class="small text-muted fw-normal">28 / 30 students</div>
-                </td>
-                <td>
-                  <div class="fw-semibold">Data Structures &amp; Algorithms</div>
-                  <div class="small text-muted">BCA Sem III &middot; CS3CRT04</div>
-                </td>
-                <td>
-                  <div class="fw-medium">FN Session</div>
-                  <div class="small text-muted">09:30 AM &ndash; 11:30 AM</div>
-                </td>
-                <td>Prof. Rajesh Menon</td>
-                <td>
-                  <span class="badge rounded-pill text-bg-warning">Needs Swap</span>
-                </td>
-                <td class="text-end pe-3 pe-lg-4">
-                  <a href="invigilators.html" class="btn btn-outline-primary btn-sm">
-                    <i class="bi bi-pencil-square me-1"></i>Edit
-                  </a>
-                </td>
-              </tr>
-
-              <tr>
-                <td class="ps-3 ps-lg-4 fw-semibold">
-                  Room 103
-                  <div class="small text-muted fw-normal">30 / 30 students</div>
-                </td>
-                <td>
-                  <div class="fw-semibold">Database Management Systems</div>
-                  <div class="small text-muted">BCA Sem III &middot; CS3CRT05</div>
-                </td>
-                <td>
-                  <div class="fw-medium">FN Session</div>
-                  <div class="small text-muted">09:30 AM &ndash; 11:30 AM</div>
-                </td>
-                <td>Ms. Priya Krishnan</td>
-                <td>
-                  <span class="badge rounded-pill text-bg-success">Confirmed</span>
-                </td>
-                <td class="text-end pe-3 pe-lg-4">
-                  <a href="invigilators.html" class="btn btn-outline-primary btn-sm">
-                    <i class="bi bi-pencil-square me-1"></i>Edit
-                  </a>
-                </td>
-              </tr>
-
-              <tr>
-                <td class="ps-3 ps-lg-4 fw-semibold">
-                  Room 104
-                  <div class="small text-muted fw-normal">26 / 30 students</div>
-                </td>
-                <td>
-                  <div class="fw-semibold">Operating Systems</div>
-                  <div class="small text-muted">BCA Sem V &middot; CS5CRT08</div>
-                </td>
-                <td>
-                  <div class="fw-medium">AN Session</div>
-                  <div class="small text-muted">01:30 PM &ndash; 03:30 PM</div>
-                </td>
-                <td>Mr. Arjun Verma</td>
-                <td>
-                  <span class="badge rounded-pill text-bg-warning">Needs Swap</span>
-                </td>
-                <td class="text-end pe-3 pe-lg-4">
-                  <a href="invigilators.html" class="btn btn-outline-primary btn-sm">
-                    <i class="bi bi-pencil-square me-1"></i>Edit
-                  </a>
-                </td>
-              </tr>
-
-              <tr>
-                <td class="ps-3 ps-lg-4 fw-semibold">
-                  Room 105
-                  <div class="small text-muted fw-normal">29 / 30 students</div>
-                </td>
-                <td>
-                  <div class="fw-semibold">Computer Networks</div>
-                  <div class="small text-muted">BCA Sem V &middot; CS5CRT09</div>
-                </td>
-                <td>
-                  <div class="fw-medium">AN Session</div>
-                  <div class="small text-muted">01:30 PM &ndash; 03:30 PM</div>
-                </td>
-                <td>Dr. Kavitha S.</td>
-                <td>
-                  <span class="badge rounded-pill text-bg-success">Confirmed</span>
-                </td>
-                <td class="text-end pe-3 pe-lg-4">
-                  <a href="invigilators.html" class="btn btn-outline-primary btn-sm">
-                    <i class="bi bi-pencil-square me-1"></i>Edit
-                  </a>
-                </td>
-              </tr>
-            </tbody>
+            <tbody id="overviewTableBody"></tbody>
           </table>
         </div>
       </section>
     </main>
 
     <footer class="px-3 px-lg-4 py-3 border-top bg-white text-muted small d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <span>ExamFlow &middot; PG Department of Computer Science</span>
+      <span id="footerDeptName">ExamFlow &middot; PG Dept. of Computer Science</span>
       <span>Internal Examination Management</span>
     </footer>
   </div>
 
   <!-- Bootstrap 5.3 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="../../static/js/dept_data.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var deptSwitcher = document.getElementById("deptSwitcher");
+      var sidebarDeptName = document.getElementById("sidebarDeptName");
+      var sidebarUnreadBadge = document.getElementById("sidebarUnreadBadge");
+      var topbarSubtitle = document.getElementById("topbarSubtitle");
+      var userDeptBadge = document.getElementById("userDeptBadge");
+      var footerDeptName = document.getElementById("footerDeptName");
+
+      var kpiAssignedInvigilators = document.getElementById("kpiAssignedInvigilators");
+      var kpiInvigilatorsNote = document.getElementById("kpiInvigilatorsNote");
+      var kpiRoomsAllocated = document.getElementById("kpiRoomsAllocated");
+      var kpiRoomsNote = document.getElementById("kpiRoomsNote");
+      var kpiPendingSubstitutions = document.getElementById("kpiPendingSubstitutions");
+      var kpiSubstitutionsNote = document.getElementById("kpiSubstitutionsNote");
+      var overviewTableSubtitle = document.getElementById("overviewTableSubtitle");
+      var overviewTableBody = document.getElementById("overviewTableBody");
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderDepartment(deptId) {
+        var dept = window.ExamFlowDept.getDeptData(deptId);
+        var kpis = dept.dashboard.kpis;
+        var unreadCount = dept.notifications.filter(function (n) { return !n.read; }).length;
+
+        sidebarDeptName.textContent = dept.name;
+        topbarSubtitle.textContent = dept.name + " · " + dept.programLabel;
+        userDeptBadge.innerHTML = '<i class="bi bi-person-circle me-1"></i>Dept Convenor (' + escapeHtml(dept.shortCode) + ")";
+        footerDeptName.textContent = "ExamFlow · " + dept.name;
+        overviewTableSubtitle.textContent = dept.name + " · " + dept.roomRange + " (Max 30 students/room)";
+
+        sidebarUnreadBadge.textContent = String(unreadCount);
+        sidebarUnreadBadge.classList.toggle("d-none", unreadCount === 0);
+
+        kpiAssignedInvigilators.textContent = String(kpis.assignedInvigilators);
+        kpiInvigilatorsNote.textContent = kpis.invigilatorsNote;
+        kpiRoomsAllocated.textContent = kpis.roomsAllocated;
+        kpiRoomsNote.textContent = kpis.roomsNote;
+        kpiPendingSubstitutions.textContent = String(kpis.pendingSubstitutions);
+        kpiSubstitutionsNote.textContent = kpis.substitutionsNote;
+
+        overviewTableBody.innerHTML = dept.dashboard.overviewRows.map(function (row) {
+          var badgeClass = row.status === "Confirmed" ? "text-bg-success" : "text-bg-warning";
+          return (
+            "<tr>" +
+              '<td class="ps-3 ps-lg-4 fw-semibold">' +
+                escapeHtml(row.room) +
+                '<div class="small text-muted fw-normal">' + escapeHtml(row.seated) + "</div>" +
+              "</td>" +
+              "<td>" +
+                '<div class="fw-semibold">' + escapeHtml(row.subject) + "</div>" +
+                '<div class="small text-muted">' + escapeHtml(row.codeAndClass) + "</div>" +
+              "</td>" +
+              "<td>" +
+                '<div class="fw-medium">' + escapeHtml(row.session) + "</div>" +
+                '<div class="small text-muted">' + escapeHtml(row.time) + "</div>" +
+              "</td>" +
+              "<td>" + escapeHtml(row.invigilator) + "</td>" +
+              "<td>" +
+                '<span class="badge rounded-pill ' + badgeClass + '">' + escapeHtml(row.status) + "</span>" +
+              "</td>" +
+              '<td class="text-end pe-3 pe-lg-4">' +
+                '<a href="invigilators.html" class="btn btn-outline-primary btn-sm">' +
+                  '<i class="bi bi-pencil-square me-1"></i>Edit' +
+                "</a>" +
+              "</td>" +
+            "</tr>"
+          );
+        }).join("");
+      }
+
+      window.ExamFlowDept.populateDeptSwitcher(deptSwitcher, renderDepartment);
+      renderDepartment(window.ExamFlowDept.getSelectedDeptId());
+    });
+  </script>
 </body>
 </html>
