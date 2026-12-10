@@ -1,0 +1,193 @@
+{% extends 'student/base.html' %}
+
+{% block title %}Notifications | ExamFlow{% endblock %}
+{% block nav_notifications %}active{% endblock %}
+
+{% block extra_css %}
+<style>
+    .notif-card {
+        border-left: 4px solid transparent;
+        transition: background-color 0.15s ease;
+    }
+
+    .notif-card.unread {
+        background-color: #f0f6ff;
+        border-left-color: #0d6efd;
+    }
+
+    .notif-card.seat-alert.unread {
+        background-color: #fffdf0;
+        border-left-color: #ffc107;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
+    <div>
+        <h4 class="fw-bold mb-0"><i class="bi bi-bell-fill text-primary me-2"></i>Notification History</h4>
+        <p class="text-muted small mb-0">Timetable announcements and 15-minute pre-exam room & seat alerts</p>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="markAllReadBtn">
+            <i class="bi bi-check2-all me-1"></i> Mark All as Read
+        </button>
+    </div>
+</div>
+
+<!-- Filter Tabs -->
+<div class="btn-group mb-4" role="group" aria-label="Filter notifications">
+    <button type="button" class="btn btn-primary btn-sm notif-filter active" data-filter="all">All (4)</button>
+    <button type="button" class="btn btn-outline-primary btn-sm notif-filter" data-filter="unread">Unread (<span
+            id="unreadCountLabel">2</span>)</button>
+    <button type="button" class="btn btn-outline-primary btn-sm notif-filter" data-filter="seat">Seat Alerts</button>
+    <button type="button" class="btn btn-outline-primary btn-sm notif-filter" data-filter="timetable">Timetable</button>
+</div>
+
+<!-- Notification Feed -->
+<div class="d-flex flex-column gap-3" id="notifList">
+
+    <!-- Unread 1: 15-Minute Seat Alert -->
+    <div class="card p-3 notif-card seat-alert unread" data-category="seat" data-read="false">
+        <div class="d-flex justify-content-between align-items-start gap-3">
+            <div class="d-flex gap-3">
+                <div class="rounded-circle bg-warning-subtle text-warning-emphasis d-flex align-items-center justify-content-center flex-shrink-0"
+                    style="width: 42px; height: 42px;">
+                    <i class="bi bi-alarm-fill fs-5"></i>
+                </div>
+                <div>
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span class="badge bg-warning text-dark">15-Min Seat Alert</span>
+                        <span class="badge bg-primary unread-badge">New</span>
+                        <span class="text-muted small">Today, 09:15 AM</span>
+                    </div>
+                    <h6 class="fw-bold mb-1">Seating Confirmed: BCA6B12 — Artificial Intelligence & Machine Learning
+                    </h6>
+                    <p class="text-muted small mb-2">
+                        Your seat has been allocated in <strong>Room 204 (Main Block, 2nd Floor) — Bench 07, Left
+                            Seat</strong>. Please enter the exam hall 10 minutes before the bell.
+                    </p>
+                    <a href="/student/dashboard/" class="btn btn-sm btn-outline-primary">View Room Map</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Unread 2: Timetable Update -->
+    <div class="card p-3 notif-card unread" data-category="timetable" data-read="false">
+        <div class="d-flex justify-content-between align-items-start gap-3">
+            <div class="d-flex gap-3">
+                <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center flex-shrink-0"
+                    style="width: 42px; height: 42px;">
+                    <i class="bi bi-calendar-event-fill fs-5"></i>
+                </div>
+                <div>
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span class="badge bg-primary-subtle text-primary">Timetable Notice</span>
+                        <span class="badge bg-primary unread-badge">New</span>
+                        <span class="text-muted small">Yesterday, 04:10 PM</span>
+                    </div>
+                    <h6 class="fw-bold mb-1">Afternoon Session Timing Reminder — BCA6B14</h6>
+                    <p class="text-muted small mb-0">
+                        Cloud Computing Fundamentals on Monday, 14 Dec 2026 will be held during <strong>Periods 4 & 5
+                            (01:30 PM – 03:30 PM)</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Read 3: Previous Exam Seat Alert -->
+    <div class="card p-3 notif-card" data-category="seat" data-read="true">
+        <div class="d-flex justify-content-between align-items-start gap-3">
+            <div class="d-flex gap-3">
+                <div class="rounded-circle bg-light text-secondary d-flex align-items-center justify-content-center flex-shrink-0"
+                    style="width: 42px; height: 42px;">
+                    <i class="bi bi-geo-alt-fill fs-5"></i>
+                </div>
+                <div>
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span class="badge bg-secondary-subtle text-dark">15-Min Seat Alert</span>
+                        <span class="text-muted small">09 Dec 2026, 09:15 AM</span>
+                    </div>
+                    <h6 class="fw-semibold mb-1">Seating Confirmed: BCA6B11 — Software Engineering & Project Mgmt</h6>
+                    <p class="text-muted small mb-0">
+                        Allocated to <strong>Room 202 — Bench 11, Right Seat</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Read 4: Full Timetable Published -->
+    <div class="card p-3 notif-card" data-category="timetable" data-read="true">
+        <div class="d-flex justify-content-between align-items-start gap-3">
+            <div class="d-flex gap-3">
+                <div class="rounded-circle bg-light text-secondary d-flex align-items-center justify-content-center flex-shrink-0"
+                    style="width: 42px; height: 42px;">
+                    <i class="bi bi-megaphone-fill fs-5"></i>
+                </div>
+                <div>
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span class="badge bg-secondary-subtle text-dark">Timetable Published</span>
+                        <span class="text-muted small">05 Dec 2026, 11:00 AM</span>
+                    </div>
+                    <h6 class="fw-semibold mb-1">Second Internal Examination Timetable Released</h6>
+                    <p class="text-muted small mb-0">
+                        The official schedule for BCA Semester VI (08 Dec – 14 Dec 2026) is now available under Exam
+                        Timetable.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const filterBtns = document.querySelectorAll('.notif-filter');
+    const cards = document.querySelectorAll('.notif-card');
+    const markAllBtn = document.getElementById('markAllReadBtn');
+    const unreadCountLabel = document.getElementById('unreadCountLabel');
+
+    // Filter notifications
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => {
+                b.classList.remove('btn-primary', 'active');
+                b.classList.add('btn-outline-primary');
+            });
+            btn.classList.remove('btn-outline-primary');
+            btn.classList.add('btn-primary', 'active');
+
+            const filter = btn.getAttribute('data-filter');
+            cards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                const isUnread = card.getAttribute('data-read') === 'false';
+
+                if (filter === 'all') {
+                    card.style.display = '';
+                } else if (filter === 'unread') {
+                    card.style.display = isUnread ? '' : 'none';
+                } else {
+                    card.style.display = (category === filter) ? '' : 'none';
+                }
+            });
+        });
+    });
+
+    // Mark all as read
+    markAllBtn.addEventListener('click', () => {
+        cards.forEach(card => {
+            card.classList.remove('unread');
+            card.setAttribute('data-read', 'true');
+        });
+        document.querySelectorAll('.unread-badge').forEach(badge => badge.remove());
+        unreadCountLabel.textContent = '0';
+    });
+</script>
+{% endblock %}
