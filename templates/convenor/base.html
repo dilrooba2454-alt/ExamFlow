@@ -37,6 +37,58 @@
         .main-content {
             flex: 1;
         }
+
+        @media print {
+            body {
+                background: #fff !important;
+                color: #000 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .sidebar,
+            .sidebar .nav-link,
+            nav,
+            .btn,
+            button,
+            form,
+            input,
+            select,
+            textarea,
+            .no-print {
+                display: none !important;
+            }
+
+            .main-content,
+            .main-content main {
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .main-content header {
+                box-shadow: none !important;
+                border-bottom: 1px solid #dee2e6 !important;
+                padding: 0 0 0.75rem 0 !important;
+                margin-bottom: 1rem !important;
+            }
+
+            .card {
+                box-shadow: none !important;
+                border: 1px solid #dee2e6 !important;
+                break-inside: avoid;
+            }
+
+            .table {
+                border-color: #dee2e6 !important;
+            }
+
+            .table tr {
+                break-inside: avoid;
+            }
+        }
     </style>
 </head>
 
