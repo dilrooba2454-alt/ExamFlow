@@ -1,0 +1,177 @@
+{% extends "convenor/base.html" %}
+
+{% block title %}Notifications | ExamFlow Convenor{% endblock %}
+{% block nav_notifications %}active{% endblock %}
+{% block page_heading %}Exam Alerts & Notifications{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Left Column: Send Exam Alert Card -->
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3">
+                <h6 class="fw-bold mb-0"><i class="bi bi-megaphone text-primary me-2"></i>Send Exam Alert</h6>
+            </div>
+            <div class="card-body">
+                <form id="sendAlertForm">
+                    <div class="mb-3">
+                        <label for="audienceSelect" class="form-label small fw-semibold">Target Audience</label>
+                        <select id="audienceSelect" class="form-select" required>
+                            <option value="" disabled selected>-- Select Target Audience --</option>
+                            <option value="All Invigilators (1-Day Duty Alert)">All Invigilators (1-Day Duty Alert)</option>
+                            <option value="All Students (15-Min Seat Alert)">All Students (15-Min Seat Alert)</option>
+                            <option value="Department Convenors">Department Convenors</option>
+                            <option value="Specific Department">Specific Department</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="examSubjectInput" class="form-label small fw-semibold">Exam / Subject</label>
+                        <input type="text" id="examSubjectInput" class="form-control" placeholder="e.g., First Internal Exam - Period 1 & 2" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="alertMessageInput" class="form-label small fw-semibold">Message</label>
+                        <textarea id="alertMessageInput" class="form-control" rows="4" placeholder="e.g., Please report to Room 101 by 09:15 AM..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-send me-1"></i> Send Alert
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Notification History Table -->
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold mb-0">Notification History</h6>
+                <span id="alertCountBadge" class="badge bg-primary-subtle text-primary">Total: 4 Alerts</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date &amp; Time</th>
+                            <th>Audience</th>
+                            <th>Message</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="notificationHistoryBody">
+                        <tr>
+                            <td class="text-nowrap small text-muted">14 Dec 2026, 05:00 PM</td>
+                            <td><span class="badge bg-info-subtle text-dark">All Invigilators (1-Day Duty Alert)</span></td>
+                            <td>
+                                <div class="fw-semibold small">First Internal Exam - Period 1 &amp; 2</div>
+                                <div class="small text-muted">Reminder: Your invigilation duty is scheduled for tomorrow at 09:15 AM in Main Block rooms.</div>
+                            </td>
+                            <td><span class="badge bg-success-subtle text-success">Sent</span></td>
+                        </tr>
+                        <tr>
+                            <td class="text-nowrap small text-muted">15 Dec 2026, 09:15 AM</td>
+                            <td><span class="badge bg-warning-subtle text-dark">All Students (15-Min Seat Alert)</span></td>
+                            <td>
+                                <div class="fw-semibold small">BCA &amp; B.Com Honours - Period 1 &amp; 2</div>
+                                <div class="small text-muted">15-minute alert: Please check your allocated bench in Rooms 101–104 and be seated by 09:25 AM.</div>
+                            </td>
+                            <td><span class="badge bg-success-subtle text-success">Sent</span></td>
+                        </tr>
+                        <tr>
+                            <td class="text-nowrap small text-muted">15 Dec 2026, 01:05 PM</td>
+                            <td><span class="badge bg-secondary-subtle text-dark">Department Convenors</span></td>
+                            <td>
+                                <div class="fw-semibold small">Substitute Invigilator Notice - Room 204</div>
+                                <div class="small text-muted">Prof. Anjali Menon has been assigned as substitute invigilator for Period 3 &amp; 4 in Room 204.</div>
+                            </td>
+                            <td><span class="badge bg-success-subtle text-success">Sent</span></td>
+                        </tr>
+                        <tr>
+                            <td class="text-nowrap small text-muted">10 Dec 2026, 11:30 AM</td>
+                            <td><span class="badge bg-primary-subtle text-primary">Specific Department</span></td>
+                            <td>
+                                <div class="fw-semibold small">First Internal Exam Timetable Published</div>
+                                <div class="small text-muted">The December 2026 internal exam timetable for UG (FYUGP) and PG programmes is now published.</div>
+                            </td>
+                            <td><span class="badge bg-success-subtle text-success">Sent</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const sendAlertForm = document.getElementById('sendAlertForm');
+    const audienceSelect = document.getElementById('audienceSelect');
+    const examSubjectInput = document.getElementById('examSubjectInput');
+    const alertMessageInput = document.getElementById('alertMessageInput');
+    const notificationHistoryBody = document.getElementById('notificationHistoryBody');
+    const alertCountBadge = document.getElementById('alertCountBadge');
+
+    function formatCurrentDateTime() {
+        const now = new Date();
+        const datePart = now.toLocaleDateString('en-GB', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+        });
+        const timePart = now.toLocaleTimeString('en-US', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true
+        });
+        return datePart + ', ' + timePart;
+    }
+
+    sendAlertForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const audience = audienceSelect.value;
+        const examSubject = examSubjectInput.value.trim();
+        const messageText = alertMessageInput.value.trim();
+        if (!audience || !examSubject || !messageText) {
+            return;
+        }
+
+        const row = document.createElement('tr');
+
+        const dateCell = document.createElement('td');
+        dateCell.className = 'text-nowrap small text-muted';
+        dateCell.textContent = formatCurrentDateTime();
+
+        const audienceCell = document.createElement('td');
+        const audienceBadge = document.createElement('span');
+        audienceBadge.className = 'badge bg-primary-subtle text-primary';
+        audienceBadge.textContent = audience;
+        audienceCell.appendChild(audienceBadge);
+
+        const messageCell = document.createElement('td');
+        const subjectDiv = document.createElement('div');
+        subjectDiv.className = 'fw-semibold small';
+        subjectDiv.textContent = examSubject;
+        const bodyDiv = document.createElement('div');
+        bodyDiv.className = 'small text-muted';
+        bodyDiv.textContent = messageText;
+        messageCell.appendChild(subjectDiv);
+        messageCell.appendChild(bodyDiv);
+
+        const statusCell = document.createElement('td');
+        const statusBadge = document.createElement('span');
+        statusBadge.className = 'badge bg-success-subtle text-success';
+        statusBadge.textContent = 'Sent';
+        statusCell.appendChild(statusBadge);
+
+        row.appendChild(dateCell);
+        row.appendChild(audienceCell);
+        row.appendChild(messageCell);
+        row.appendChild(statusCell);
+
+        notificationHistoryBody.prepend(row);
+        alertCountBadge.textContent = 'Total: ' + notificationHistoryBody.children.length + ' Alerts';
+        sendAlertForm.reset();
+    });
+});
+</script>
+{% endblock %}
