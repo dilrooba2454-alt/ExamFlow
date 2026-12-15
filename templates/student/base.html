@@ -74,14 +74,19 @@
                             <span class="badge rounded-pill bg-warning text-dark ms-1">2</span>
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% block nav_profile %}{% endblock %}" href="/student/profile/">
+                            <i class="bi bi-person-circle me-1"></i> Profile
+                        </a>
+                    </li>
                 </ul>
 
                 <!-- Student Identity Pill (Dummy Data for Frontend Preview) -->
                 <div class="d-flex align-items-center gap-3 text-white">
-                    <div class="text-end d-none d-sm-block">
+                    <a href="/student/profile/" class="text-end d-none d-sm-block text-white text-decoration-none">
                         <div class="fw-semibold small">Hisha Kakkottil</div>
                         <div class="text-white-50" style="font-size: 0.75rem;">NWAYBCA011 • BCA VI Sem</div>
-                    </div>
+                    </a>
                     <a href="/login/" class="btn btn-outline-light btn-sm">
                         <i class="bi bi-box-arrow-right"></i> Logout
                     </a>
